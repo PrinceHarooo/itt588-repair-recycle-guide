@@ -1,0 +1,225 @@
+/* Light Theme (Default) with UiTM Purple buttons */
+:root,
+[data-theme='light'] {
+  --page-bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --border-main: #64748b;
+  --accent-bg: #7e22ce;
+  --accent-text: #ffffff;
+  --focus-color: #9333ea;
+}
+
+[data-theme='light'] .btn-primary {
+  --bs-btn-bg: #7e22ce;
+  --bs-btn-border-color: #7e22ce;
+  --bs-btn-hover-bg: #6b21a8;
+  --bs-btn-hover-border-color: #6b21a8;
+  --bs-btn-active-bg: #581c87;
+  --bs-btn-active-border-color: #581c87;
+}
+
+[data-theme='light'] .btn-outline-primary {
+  --bs-btn-color: #7e22ce;
+  --bs-btn-border-color: #7e22ce;
+  --bs-btn-hover-bg: #7e22ce;
+  --bs-btn-hover-border-color: #7e22ce;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-bg: #6b21a8;
+  --bs-btn-active-border-color: #6b21a8;
+}
+
+/* High-Contrast / Black background with UiTM Purple lines */
+[data-theme='high-contrast'] {
+  --page-bg: #000000;
+  --card-bg: #0a0a0a;
+  --text-main: #ffffff;
+  --border-main: #c084fc;
+  --accent-bg: #7e22ce;
+  --accent-text: #ffffff;
+  --focus-color: #e9d5ff;
+  --bs-body-bg: #000000;
+  --bs-body-color: #ffffff;
+  --bs-secondary-color: #e9d5ff;
+  --bs-border-color: #c084fc;
+  --bs-card-bg: #0a0a0a;
+  --bs-card-color: #ffffff;
+}
+
+html[data-theme='high-contrast'],
+html[data-theme='high-contrast'] body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+[data-theme='high-contrast'] .btn-primary {
+  --bs-btn-bg: #7e22ce;
+  --bs-btn-border-color: #c084fc;
+  --bs-btn-hover-bg: #9333ea;
+  --bs-btn-hover-border-color: #e9d5ff;
+  --bs-btn-active-bg: #6b21a8;
+  --bs-btn-active-border-color: #e9d5ff;
+}
+
+[data-theme='high-contrast'] .btn-outline-primary {
+  --bs-btn-color: #e9d5ff;
+  --bs-btn-border-color: #c084fc;
+  --bs-btn-hover-bg: #7e22ce;
+  --bs-btn-hover-border-color: #e9d5ff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-bg: #6b21a8;
+  --bs-btn-active-border-color: #e9d5ff;
+}
+
+.brand-logo {
+  height: 80px;
+  width: auto;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* Fokus papan kekunci yang jelas / Visible keyboard focus */
+:focus-visible {
+  outline: 3px solid var(--focus-color) !important;
+  outline-offset: 2px !important;
+}
+
+/* Pautan langkau terus ke kandungan utama / Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1100;
+  padding: 10px 14px;
+  background-color: var(--accent-bg);
+  color: var(--accent-text);
+  font-weight: bold;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 8px;
+}
+
+/* Saiz minimum butang & input 44px untuk skrin sentuh / Minimum 44px touch target height */
+.btn,
+.nav-link,
+.form-control,
+.form-select {
+  min-height: 44px;
+}
+
+.site-header {
+  background-color: var(--card-bg);
+  border-bottom: 2px solid var(--border-main);
+}
+
+.site-footer {
+  background-color: var(--card-bg);
+  border-top: 2px solid var(--border-main);
+}
+
+.nav-pills .nav-link {
+  border: 2px solid var(--border-main);
+  color: var(--text-main);
+  background-color: var(--card-bg);
+  font-weight: 600;
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--accent-text);
+}
+
+.btn-primary {
+  background-color: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.card {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border: 2px solid var(--border-main);
+}
+
+[data-theme='high-contrast'] .form-control,
+[data-theme='high-contrast'] .form-select,
+[data-theme='high-contrast'] .table {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border-color: var(--border-main);
+}
+
+.outcome-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 2px solid var(--border-main);
+  font-weight: bold;
+}
+
+/* Lapisan dialog pengesahan / Confirmation dialog overlay */
+.dialog-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1050;
+}
+
+.dialog-panel {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border: 2px solid var(--border-main);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+/* Gaya cetakan laporan / Print Styles */
+.print-only {
+  display: none;
+}
+
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .card {
+    border: 1px solid #333333 !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

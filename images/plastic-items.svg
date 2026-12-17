@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" role="img" aria-label="Plastic Items placeholder illustration">
+  <rect width="160" height="110" rx="10" fill="#ecfeff" />
+  <path d="M68 22 H92 V30 L100 40 V72 A6 6 0 0 1 94 78 H66 A6 6 0 0 1 60 72 V40 L68 30 Z" fill="#0e7490" opacity="0.15" stroke="#0e7490" stroke-width="2" />
+  <line x1="68" y1="48" x2="92" y2="48" stroke="#0e7490" stroke-width="2" />
+  <text x="80" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#155e75">Plastic Items</text>
+</svg>

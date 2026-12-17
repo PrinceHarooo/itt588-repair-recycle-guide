@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" role="img" aria-label="Textiles placeholder illustration">
+  <rect width="160" height="110" rx="10" fill="#ecfdf5" />
+  <path d="M56 26 L70 22 Q80 30 90 22 L104 26 L114 42 L102 48 L98 40 V74 H62 V40 L58 48 L46 42 Z" fill="#047857" opacity="0.15" stroke="#047857" stroke-width="2" />
+  <text x="80" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#065f46">Textiles</text>
+</svg>

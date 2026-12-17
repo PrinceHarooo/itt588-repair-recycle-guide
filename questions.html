@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Condition Questions | Repair &amp; Recycle Decision Guide</title>
+    <script>
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem('itt588.repairguide.v1.preferences'));
+          if (p && p.theme === 'high-contrast') {
+            document.documentElement.setAttribute('data-theme', 'high-contrast');
+            document.documentElement.setAttribute('data-bs-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>html[data-theme="high-contrast"],html[data-theme="high-contrast"] body{background:#000;color:#fff}</style>
+    <link rel="icon" type="image/png" href="./images/favicon.png" />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <!-- Skip link for keyboard users -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Header & Primary Navigation -->
+    <header class="site-header py-3 no-print">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div class="d-flex align-items-center gap-2">
+            <img src="./images/logo.png" alt="ITT588 FixAndCycle logo" class="brand-logo" />
+            <div>
+              <p class="h5 mb-0 fw-bold">Repair &amp; Recycle Decision Guide</p>
+              <p class="small mb-0 text-body-secondary">
+                ITT588 Group Project &middot; Fictional Demo
+              </p>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="btn-theme" class="btn btn-outline-secondary" aria-pressed="false">
+              Theme: Light
+            </button>
+            <button type="button" id="btn-reset-demo" class="btn btn-outline-danger fw-semibold">
+              Reset Demo
+            </button>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="mt-3">
+          <ul class="nav nav-pills flex-wrap gap-2">
+            <li class="nav-item">
+              <a class="nav-link" href="./index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./catalogue.html">Item Catalogue</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="./questions.html" aria-current="page">Condition Questions</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./results.html">
+                Results &amp; My Guides (<span id="nav-saved-count">0</span>)
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./directory.html">Centre Directory</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./about.html">About &amp; Help</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container py-4 flex-grow-1" tabindex="-1">
+      <div id="storage-warning" class="alert alert-warning d-none no-print" role="status">
+        Browser storage is unavailable or blocked. You can still use this session, but drafts,
+        saved guides, and theme changes will not be kept after reloading.
+      </div>
+
+      <div id="malformed-warning" class="alert alert-danger d-none no-print" role="alert">
+        Saved browser data was malformed and could not be loaded.
+        <button type="button" id="btn-recover-reset" class="btn btn-outline-danger ms-2">
+          Reset App State
+        </button>
+      </div>
+
+      <div id="seed-error" class="alert alert-danger d-none no-print" role="alert">
+        <p id="seed-error-text" class="mb-2"></p>
+        <button type="button" id="btn-retry-load" class="btn btn-outline-danger">Retry</button>
+      </div>
+
+      <!-- Condition Questions Content -->
+      <section id="page-questions" aria-labelledby="questions-heading">
+        <div id="questions-unknown" class="card shadow-sm d-none">
+          <div class="card-body">
+            <h1 class="h3">Item Not Found</h1>
+            <p id="questions-unknown-msg">
+              Please select a valid item from the Item Catalogue first.
+            </p>
+            <a href="./catalogue.html" class="btn btn-primary">Return to Item Catalogue</a>
+          </div>
+        </div>
+
+        <div id="questions-content">
+          <div class="card shadow-sm mb-3">
+            <div class="card-body">
+              <h1 id="questions-heading" class="h3">Condition Questions</h1>
+              <p class="mb-1">
+                <strong>Selected Item:</strong> <span id="q-item-title"></span>
+              </p>
+              <p id="q-item-desc" class="mb-2"></p>
+              <div id="q-item-flags" class="alert alert-info mb-0" role="note"></div>
+            </div>
+          </div>
+
+          <form id="questions-form" class="card shadow-sm" novalidate>
+            <div class="card-body">
+              <fieldset class="mb-4">
+                <legend class="form-label fw-bold fs-6">
+                  1. Any damage or risk concern?
+                </legend>
+                <p id="help-risk" class="small text-body-secondary mb-2">
+                  Answer from what you already know. Do not open, power on, or test the item.
+                </p>
+                <div class="d-flex flex-wrap gap-2" role="radiogroup" aria-describedby="help-risk">
+                  <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <input type="radio" name="risk" value="Yes" />
+                    <span>Yes</span>
+                  </label>
+                  <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <input type="radio" name="risk" value="No" />
+                    <span>No</span>
+                  </label>
+                  <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <input type="radio" name="risk" value="Unknown" />
+                    <span>Unknown</span>
+                  </label>
+                </div>
+                <p id="error-risk" class="text-danger fw-semibold mt-2 mb-0" role="alert"></p>
+              </fieldset>
+
+              <fieldset class="mb-4">
+                <legend class="form-label fw-bold fs-6">
+                  2. Is the item still usable?
+                </legend>
+                <p id="help-usable" class="small text-body-secondary mb-2">
+                  Pick Unknown if you are not sure. Do not test damaged items.
+                </p>
+                <div class="d-flex flex-wrap gap-2" role="radiogroup" aria-describedby="help-usable">
+                  <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <input type="radio" name="usable" value="Yes" />
+                    <span>Yes</span>
+                  </label>
+                  <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <input type="radio" name="usable" value="No" />
+                    <span>No</span>
+                  </label>
+                  <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <input type="radio" name="usable" value="Unknown" />
+                    <span>Unknown</span>
+                  </label>
+                </div>
+                <p id="error-usable" class="text-danger fw-semibold mt-2 mb-0" role="alert"></p>
+              </fieldset>
+
+              <fieldset class="mb-4">
+                <legend class="form-label fw-bold fs-6">
+                  3. Interested in a repair assessment?
+                </legend>
+                <p id="help-repair" class="small text-body-secondary mb-2">
+                  This only asks if you want an assessment referral, not DIY repair.
+                </p>
+                <div class="d-flex flex-wrap gap-2" role="radiogroup" aria-describedby="help-repair">
+                  <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <input type="radio" name="repairInterest" value="Yes" />
+                    <span>Yes</span>
+                  </label>
+                  <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <input type="radio" name="repairInterest" value="No" />
+                    <span>No</span>
+                  </label>
+                </div>
+                <p id="error-repairInterest" class="text-danger fw-semibold mt-2 mb-0" role="alert"></p>
+              </fieldset>
+
+              <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary">Calculate Decision Rule</button>
+                <a href="./catalogue.html" class="btn btn-outline-secondary">Change Item</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Reusable Footer (rendered by js/main.js) -->
+    <footer id="site-footer" class="site-footer py-3 mt-auto no-print"></footer>
+
+    <!-- Confirmation Dialog -->
+    <div id="confirm-dialog" class="dialog-backdrop d-none no-print" role="presentation">
+      <div
+        class="dialog-panel shadow"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirm-dialog-title"
+      >
+        <h2 id="confirm-dialog-title" class="h4 mb-2">Confirm Action</h2>
+        <p id="confirm-dialog-msg" class="mb-3"></p>
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" id="btn-dialog-cancel" class="btn btn-outline-secondary">
+            Cancel
+          </button>
+          <button type="button" id="btn-dialog-ok" class="btn btn-primary">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>

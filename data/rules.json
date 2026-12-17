@@ -1,0 +1,40 @@
+{
+  "ruleVersion": "2026.1",
+  "rules": [
+    {
+      "id": "D1",
+      "priority": 1,
+      "conditionLabel": "Risk is not 'No' OR usability is 'Unknown'",
+      "outcome": "Specialist advice",
+      "explanation": "Consult a specialist before handling or transferring an item with a potential risk or unknown usability."
+    },
+    {
+      "id": "D2",
+      "priority": 2,
+      "conditionLabel": "Otherwise, usability is 'Yes'",
+      "outcome": "Reuse",
+      "explanation": "The item may suit reuse based on your input without safety or condition certification."
+    },
+    {
+      "id": "D3",
+      "priority": 3,
+      "conditionLabel": "Otherwise, repair interest is 'Yes' AND item is eligible for repair",
+      "outcome": "Repair assessment",
+      "explanation": "Consider a repair assessment based on your interest and sample data. No repair steps are given."
+    },
+    {
+      "id": "D4",
+      "priority": 4,
+      "conditionLabel": "Otherwise, item is eligible for recycling (or fallback)",
+      "outcome": "Recycling enquiry",
+      "explanation": "Sample data suggests recycling eligibility. Check local rules with a recycling centre."
+    },
+    {
+      "id": "D5",
+      "priority": 5,
+      "conditionLabel": "Otherwise, fallback when no earlier option applies",
+      "outcome": "Specialist advice",
+      "explanation": "Earlier options do not fit the current details, so specialist advice is recommended."
+    }
+  ]
+}

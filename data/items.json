@@ -1,0 +1,182 @@
+[
+  {
+    "id": "E001",
+    "name": "Desk Lamp",
+    "description": "Plug-in study lamp with an adjustable arm for focused desk lighting.",
+    "category": "Electrical Items",
+    "imagePath": "./images/electrical-items.svg",
+    "repairEligible": true,
+    "recycleEligible": false
+  },
+  {
+    "id": "E002",
+    "name": "Electric Kettle",
+    "description": "Cordless countertop kettle with a base plate; have a technician check any electrical faults.",
+    "category": "Electrical Items",
+    "imagePath": "./images/electrical-items.svg",
+    "repairEligible": true,
+    "recycleEligible": true
+  },
+  {
+    "id": "E003",
+    "name": "Portable Desk Fan",
+    "description": "Compact USB-powered plastic fan for a quick breeze at your desk.",
+    "category": "Electrical Items",
+    "imagePath": "./images/electrical-items.svg",
+    "repairEligible": false,
+    "recycleEligible": true
+  },
+  {
+    "id": "E004",
+    "name": "Wired Keyboard",
+    "description": "Full-size USB keyboard with worn keycaps, still fine for everyday typing.",
+    "category": "Electrical Items",
+    "imagePath": "./images/electrical-items.svg",
+    "repairEligible": true,
+    "recycleEligible": true
+  },
+  {
+    "id": "E005",
+    "name": "Sealed Power Bank",
+    "description": "Sealed portable battery pack; check with a specialist if unsure about handling.",
+    "category": "Electrical Items",
+    "imagePath": "./images/electrical-items.svg",
+    "repairEligible": false,
+    "recycleEligible": false
+  },
+  {
+    "id": "P001",
+    "name": "Corrugated Shipping Box",
+    "description": "Medium cardboard delivery box, kept flat and dry.",
+    "category": "Paper and Cardboard",
+    "imagePath": "./images/paper-cardboard.svg",
+    "repairEligible": false,
+    "recycleEligible": true
+  },
+  {
+    "id": "P002",
+    "name": "Spiral Study Notebook",
+    "description": "Spiral-bound lecture notebook with mixed paper sheets from the semester.",
+    "category": "Paper and Cardboard",
+    "imagePath": "./images/paper-cardboard.svg",
+    "repairEligible": false,
+    "recycleEligible": true
+  },
+  {
+    "id": "P003",
+    "name": "Hardcover Textbook",
+    "description": "Hardcover reference textbook with an intact spine, ready for reuse.",
+    "category": "Paper and Cardboard",
+    "imagePath": "./images/paper-cardboard.svg",
+    "repairEligible": true,
+    "recycleEligible": true
+  },
+  {
+    "id": "P004",
+    "name": "Laminated Poster Roll",
+    "description": "Glossy laminated presentation poster, kept rolled to prevent creases.",
+    "category": "Paper and Cardboard",
+    "imagePath": "./images/paper-cardboard.svg",
+    "repairEligible": false,
+    "recycleEligible": false
+  },
+  {
+    "id": "P005",
+    "name": "Kraft Paper Folder",
+    "description": "Heavyweight kraft paper folder with light creases from regular use.",
+    "category": "Paper and Cardboard",
+    "imagePath": "./images/paper-cardboard.svg",
+    "repairEligible": false,
+    "recycleEligible": true
+  },
+  {
+    "id": "L001",
+    "name": "Reusable Water Bottle",
+    "description": "Rigid plastic sports bottle with a screw-on cap for daily carry.",
+    "category": "Plastic Items",
+    "imagePath": "./images/plastic-items.svg",
+    "repairEligible": false,
+    "recycleEligible": true
+  },
+  {
+    "id": "L002",
+    "name": "Stackable Storage Crate",
+    "description": "Stackable dorm storage bin with a snap-on lid.",
+    "category": "Plastic Items",
+    "imagePath": "./images/plastic-items.svg",
+    "repairEligible": true,
+    "recycleEligible": true
+  },
+  {
+    "id": "L003",
+    "name": "Lunch Food Container",
+    "description": "Clear bento-style lunch box with a silicone seal.",
+    "category": "Plastic Items",
+    "imagePath": "./images/plastic-items.svg",
+    "repairEligible": false,
+    "recycleEligible": true
+  },
+  {
+    "id": "L004",
+    "name": "Desk Pen Organiser",
+    "description": "Moulded plastic tray with dividers for pens and stationery.",
+    "category": "Plastic Items",
+    "imagePath": "./images/plastic-items.svg",
+    "repairEligible": false,
+    "recycleEligible": true
+  },
+  {
+    "id": "L005",
+    "name": "Composite Plastic Helmet",
+    "description": "Foam-lined composite helmet; listing tags don't confirm safety certification.",
+    "category": "Plastic Items",
+    "imagePath": "./images/plastic-items.svg",
+    "repairEligible": false,
+    "recycleEligible": false
+  },
+  {
+    "id": "T001",
+    "name": "Canvas Backpack",
+    "description": "Everyday canvas backpack with zip pockets and shoulder straps.",
+    "category": "Textiles",
+    "imagePath": "./images/textiles.svg",
+    "repairEligible": true,
+    "recycleEligible": false
+  },
+  {
+    "id": "T002",
+    "name": "Cotton Hoodie",
+    "description": "Casual cotton pullover hoodie with a front pocket.",
+    "category": "Textiles",
+    "imagePath": "./images/textiles.svg",
+    "repairEligible": true,
+    "recycleEligible": true
+  },
+  {
+    "id": "T003",
+    "name": "Denim Jeans",
+    "description": "Everyday woven cotton jeans with a metal button closure.",
+    "category": "Textiles",
+    "imagePath": "./images/textiles.svg",
+    "repairEligible": true,
+    "recycleEligible": true
+  },
+  {
+    "id": "T004",
+    "name": "Microfibre Towel",
+    "description": "Quick-dry synthetic microfibre gym towel that packs down easily.",
+    "category": "Textiles",
+    "imagePath": "./images/textiles.svg",
+    "repairEligible": false,
+    "recycleEligible": false
+  },
+  {
+    "id": "T005",
+    "name": "Canvas Tote Bag",
+    "description": "Reusable cotton tote for books or groceries.",
+    "category": "Textiles",
+    "imagePath": "./images/textiles.svg",
+    "repairEligible": true,
+    "recycleEligible": true
+  }
+]

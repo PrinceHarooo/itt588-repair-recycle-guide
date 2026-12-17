@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Results &amp; My Guides | Repair &amp; Recycle Decision Guide</title>
+    <script>
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem('itt588.repairguide.v1.preferences'));
+          if (p && p.theme === 'high-contrast') {
+            document.documentElement.setAttribute('data-theme', 'high-contrast');
+            document.documentElement.setAttribute('data-bs-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>html[data-theme="high-contrast"],html[data-theme="high-contrast"] body{background:#000;color:#fff}</style>
+    <link rel="icon" type="image/png" href="./images/favicon.png" />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <!-- Skip link for keyboard users -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Header & Primary Navigation -->
+    <header class="site-header py-3 no-print">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div class="d-flex align-items-center gap-2">
+            <img src="./images/logo.png" alt="ITT588 FixAndCycle logo" class="brand-logo" />
+            <div>
+              <p class="h5 mb-0 fw-bold">Repair &amp; Recycle Decision Guide</p>
+              <p class="small mb-0 text-body-secondary">
+                ITT588 Group Project &middot; Fictional Demo
+              </p>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="btn-theme" class="btn btn-outline-secondary" aria-pressed="false">
+              Theme: Light
+            </button>
+            <button type="button" id="btn-reset-demo" class="btn btn-outline-danger fw-semibold">
+              Reset Demo
+            </button>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="mt-3">
+          <ul class="nav nav-pills flex-wrap gap-2">
+            <li class="nav-item">
+              <a class="nav-link" href="./index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./catalogue.html">Item Catalogue</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./questions.html">Condition Questions</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="./results.html" aria-current="page">
+                Results &amp; My Guides (<span id="nav-saved-count">0</span>)
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./directory.html">Centre Directory</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./about.html">About &amp; Help</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container py-4 flex-grow-1" tabindex="-1">
+      <div id="storage-warning" class="alert alert-warning d-none no-print" role="status">
+        Browser storage is unavailable or blocked. You can still use this session, but drafts,
+        saved guides, and theme changes will not be kept after reloading.
+      </div>
+
+      <div id="malformed-warning" class="alert alert-danger d-none no-print" role="alert">
+        Saved browser data was malformed and could not be loaded.
+        <button type="button" id="btn-recover-reset" class="btn btn-outline-danger ms-2">
+          Reset App State
+        </button>
+      </div>
+
+      <div id="seed-error" class="alert alert-danger d-none no-print" role="alert">
+        <p id="seed-error-text" class="mb-2"></p>
+        <button type="button" id="btn-retry-load" class="btn btn-outline-danger">Retry</button>
+      </div>
+
+      <!-- Results & Saved Guides Content -->
+      <section id="page-results" aria-labelledby="results-heading">
+        <div class="no-print">
+          <h1 id="results-heading" class="h3 mb-3">Results &amp; My Guides</h1>
+
+          <div id="results-status" class="alert alert-info d-none" role="status" aria-live="polite"></div>
+
+          <div class="card shadow-sm mb-4">
+            <div class="card-body">
+              <h2 class="h4">Result</h2>
+
+              <div id="results-empty-calc">
+                <p>No result yet. Pick an item and answer the 3 questions first.</p>
+                <a href="./catalogue.html" class="btn btn-primary">Go to Item Catalogue</a>
+              </div>
+
+              <div id="results-calc-box" class="d-none">
+                <p><strong>Item:</strong> <span id="res-item-summary"></span></p>
+                <p><strong>Your Answers:</strong> <span id="res-answers-summary"></span></p>
+                <p><span id="res-outcome-badge" class="outcome-badge"></span></p>
+                <p><strong>Explanation:</strong> <span id="res-explanation"></span></p>
+
+                <hr />
+
+                <h3 class="h5">Matching Centres (Optional)</h3>
+                <div class="mb-3" style="max-width: 260px">
+                  <label class="form-label fw-bold" for="results-zone-filter">
+                    Filter by zone
+                  </label>
+                  <select id="results-zone-filter" class="form-select">
+                    <option value="All">All zones</option>
+                    <option value="North">North</option>
+                    <option value="Central">Central</option>
+                    <option value="South">South</option>
+                  </select>
+                </div>
+
+                <div id="results-no-centres" class="alert alert-warning d-none" role="status">
+                  <p id="results-no-centres-text" class="mb-2"></p>
+                  <button type="button" id="btn-clear-results-zone" class="btn btn-outline-secondary d-none">
+                    Clear Zone Filter
+                  </button>
+                </div>
+
+                <div id="results-centres-grid" class="row row-cols-1 row-cols-md-2 g-3"></div>
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                  <button type="button" id="btn-save-guide" class="btn btn-primary">
+                    Save Guide
+                  </button>
+                  <button type="button" id="btn-edit-answers" class="btn btn-outline-secondary">
+                    Edit Answers
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2 id="saved-count-heading" class="h4 mb-0">Saved Guides (0/10)</h2>
+                <button type="button" id="btn-print-report" class="btn btn-outline-secondary">
+                  Print Report
+                </button>
+              </div>
+
+              <p id="saved-empty" class="mb-0">
+                No saved guides yet. Calculate a result above and click <strong>Save Guide</strong>.
+              </p>
+
+              <div id="saved-guides-grid" class="row row-cols-1 row-cols-md-2 g-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Printable Action Report -->
+        <div id="print-report-area" class="print-only" aria-label="Printable Action Report">
+          <h1 class="h3">Repair &amp; Recycle Decision Guide &mdash; Printable Action Report</h1>
+          <p>
+            <strong>Generated:</strong> <span id="print-date"></span> &middot;
+            <strong>Saved Guides:</strong> <span id="print-count">0</span>
+          </p>
+          <p>
+            <strong>Fictional-Data Notice:</strong> All items, rule outcomes, and referral centres
+            below are fictional classroom demo data and do not certify safety or real acceptance.
+          </p>
+          <p id="print-empty-msg">
+            No saved guides to print. Save at least one guide before printing.
+          </p>
+          <div id="print-entries"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Reusable Footer (rendered by js/main.js) -->
+    <footer id="site-footer" class="site-footer py-3 mt-auto no-print"></footer>
+
+    <!-- Confirmation Dialog -->
+    <div id="confirm-dialog" class="dialog-backdrop d-none no-print" role="presentation">
+      <div
+        class="dialog-panel shadow"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirm-dialog-title"
+      >
+        <h2 id="confirm-dialog-title" class="h4 mb-2">Confirm Action</h2>
+        <p id="confirm-dialog-msg" class="mb-3"></p>
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" id="btn-dialog-cancel" class="btn btn-outline-secondary">
+            Cancel
+          </button>
+          <button type="button" id="btn-dialog-ok" class="btn btn-primary">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>

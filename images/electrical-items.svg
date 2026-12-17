@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" role="img" aria-label="Electrical Items placeholder illustration">
+  <rect width="160" height="110" rx="10" fill="#eef4ff" />
+  <rect x="44" y="24" width="72" height="48" rx="8" fill="#1d4ed8" opacity="0.15" stroke="#1d4ed8" stroke-width="2" />
+  <path d="M84 32 L72 50 H82 L76 66 L92 46 H81 Z" fill="#1d4ed8" />
+  <text x="80" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1e3a8a">Electrical Items</text>
+</svg>

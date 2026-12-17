@@ -1,0 +1,98 @@
+[
+  {
+    "id": "C001",
+    "name": "Campus Share Corner (Demo)",
+    "serviceType": "Reuse",
+    "acceptedCategories": ["Paper and Cardboard", "Plastic Items", "Textiles"],
+    "zone": "Central",
+    "description": "Student exchange spot for clean, usable study and household items."
+  },
+  {
+    "id": "C002",
+    "name": "Northside Community Swap Hub (Demo)",
+    "serviceType": "Reuse",
+    "acceptedCategories": ["Plastic Items", "Textiles", "Electrical Items"],
+    "zone": "North",
+    "description": "Neighbourhood desk taking working everyday items to pass on to others."
+  },
+  {
+    "id": "C003",
+    "name": "Southgate Book & Kit Exchange (Demo)",
+    "serviceType": "Reuse",
+    "acceptedCategories": ["Paper and Cardboard", "Textiles"],
+    "zone": "South",
+    "description": "Community shelf for reusable books, folders and fabric bags."
+  },
+  {
+    "id": "C004",
+    "name": "Central Fix-It Referral Desk (Demo)",
+    "serviceType": "Repair assessment",
+    "acceptedCategories": ["Electrical Items", "Textiles"],
+    "zone": "Central",
+    "description": "Checks whether small appliances or bags can be referred for repair."
+  },
+  {
+    "id": "C005",
+    "name": "Northcraft Mending & Crate Studio (Demo)",
+    "serviceType": "Repair assessment",
+    "acceptedCategories": ["Plastic Items", "Textiles"],
+    "zone": "North",
+    "description": "Community workshop for initial repair checks on fabrics and rigid containers."
+  },
+  {
+    "id": "C006",
+    "name": "Southside Tech Assessment Point (Demo)",
+    "serviceType": "Repair assessment",
+    "acceptedCategories": ["Electrical Items"],
+    "zone": "South",
+    "description": "Drop-off desk to assess non-hazardous small electronics for repair."
+  },
+  {
+    "id": "C007",
+    "name": "North Green Material Depot (Demo)",
+    "serviceType": "Recycling enquiry",
+    "acceptedCategories": ["Paper and Cardboard", "Plastic Items"],
+    "zone": "North",
+    "description": "Sorting enquiry centre for clean paper, cardboard and rigid plastics."
+  },
+  {
+    "id": "C008",
+    "name": "Central Campus Eco Enquiry Desk (Demo)",
+    "serviceType": "Recycling enquiry",
+    "acceptedCategories": ["Paper and Cardboard", "Plastic Items", "Textiles"],
+    "zone": "Central",
+    "description": "Guidance desk for sorting dry recyclables and wearable clothing."
+  },
+  {
+    "id": "C009",
+    "name": "South Harbour Recovery Point (Demo)",
+    "serviceType": "Recycling enquiry",
+    "acceptedCategories": ["Paper and Cardboard", "Textiles"],
+    "zone": "South",
+    "description": "Enquiry desk for clean paper bundles and textile recycling."
+  },
+  {
+    "id": "C010",
+    "name": "Central Specialist Advice Desk (Demo)",
+    "serviceType": "Specialist advice",
+    "acceptedCategories": ["Electrical Items", "Plastic Items", "Paper and Cardboard", "Textiles"],
+    "zone": "Central",
+    "description": "Advice desk for damaged, mixed-material or hard-to-classify items."
+  },
+  {
+    "id": "C011",
+    "name": "North Civic Advisory Counter (Demo)",
+    "serviceType": "Specialist advice",
+    "acceptedCategories": ["Electrical Items", "Plastic Items"],
+    "zone": "North",
+    "description": "Local advice counter for sealed batteries, helmets and damaged electrical items."
+  },
+  {
+    "id": "C012",
+    "name": "South Materials Guidance Office (Demo)",
+    "serviceType": "Specialist advice",
+    "acceptedCategories": ["Electrical Items", "Paper and Cardboard", "Textiles"],
+    "zone": "South",
+    "description": "Advice office for coated materials and items with unclear handling options."
+  }
+]
