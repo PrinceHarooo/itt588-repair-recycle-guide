@@ -5,7 +5,7 @@ A simple, responsive educational front-end project built with **HTML, CSS, JavaS
 > **Educational & Fictional Data Notice:** All 20 items, eligibility flags, and 12 referral centres in this project are fictional classroom demo data. This app does not certify safety, diagnose electrical faults, provide repair/dismantling instructions, or confirm real-world waste acceptance.
 
 - **Live Web App:** https://fixandcycle.haroapp.site
-- **Canva Presentation:** https://www.canva.com/design/DAHd0WqN1ro/RwaPj06-ym0421Gj6ipplQ/edit
+- **Canva Presentation:** https://canva.link/repairandcycle
 
 ---
 
